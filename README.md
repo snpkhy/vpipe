@@ -39,8 +39,9 @@ repository) or any other language can drive it through P/Invoke / FFI.
 
 ### Windows (MSVC + vcpkg)
 
-Requirements: Visual Studio 2022 with *Desktop development with C++*, CMake 3.25+,
-[vcpkg](https://github.com/microsoft/vcpkg) with `VCPKG_ROOT` set.
+Requirements: Visual Studio or *Build Tools for Visual Studio* (2022 or newer) with
+*Desktop development with C++*, CMake 3.25+, [vcpkg](https://github.com/microsoft/vcpkg) with `VCPKG_ROOT` set.
+The preset uses the newest installed Visual Studio generator.
 
 ```powershell
 cmake --preset windows             # vcpkg installs FFmpeg and GoogleTest (first run takes a while)
