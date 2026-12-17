@@ -1,0 +1,13 @@
+{
+    "name": "vpipe",
+    "version-string": "0.1.0",
+    "description": "Real-time multi-stream video detection pipeline",
+    "dependencies": [
+        {
+            "name": "ffmpeg",
+            "default-features": false,
+            "features": [ "avcodec", "avformat", "swscale" ]
+        },
+        "gtest"
+    ]
+}

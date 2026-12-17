@@ -1,0 +1,29 @@
+# Build output
+build/
+out/
+compile_commands.json
+
+# vcpkg
+vcpkg_installed/
+
+# IDEs
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# WPF / .NET
+ui-wpf/**/bin/
+ui-wpf/**/obj/
+
+# Models and media (large binaries)
+models/*.onnx
+models/*.pt
+*.mp4
+*.mkv
+*.avi
+
+# Profiling captures
+*.tracy
+perf.data*
