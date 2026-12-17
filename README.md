@@ -4,8 +4,8 @@ Real-time multi-stream video detection pipeline in modern C++.
 
 vpipe decodes several video streams at once (files or RTSP cameras) with **FFmpeg**, runs **YOLO**
 object detection on **ONNX Runtime**, and measures latency and throughput at every stage.
-The core is plain C++20 with a small C API, so a thin **WPF** desktop UI (or any other language)
-can drive it through P/Invoke.
+The core is plain C++20 with a small C API, so a desktop UI (a WPF app, developed in a separate
+repository) or any other language can drive it through P/Invoke / FFI.
 
 > Status: early work in progress. See the roadmap below.
 
@@ -20,7 +20,7 @@ can drive it through P/Invoke.
                     --> output (annotated frames, JSON events)
                     + per-stage metrics (FPS, p50 / p95 latency, dropped frames)
 
- core (C++20)  ->  vpipe.dll / libvpipe.so (C API)  ->  WPF UI (P/Invoke)
+ core (C++20)  ->  vpipe.dll / libvpipe.so (C API)  ->  UI apps (separate repos, P/Invoke / FFI)
                ->  vpipe-cli
 ```
 
@@ -32,7 +32,7 @@ can drive it through P/Invoke.
 - [ ] **M4. Multi-stream**: thread per stream, `BoundedQueue`, inference worker pool / batching
 - [ ] **M5. Optimisation**: zero-copy where possible, buffer reuse, int8 model, hardware decoding
       (D3D11VA / NVDEC), profiling with Tracy / perf
-- [ ] **M6. C API + WPF UI**: live preview of a stream, stats panel
+- [ ] **M6. C API**: stream control, latest annotated frame and stats for external UIs
 - [ ] **M7. Quality**: ThreadSanitizer build, more tests, benchmark automation
 
 ## Building
@@ -86,7 +86,6 @@ core/       C++ library: decoder, detector, queues, C API (vpipe.h)
 cli/        vpipe-cli command-line tool
 tests/      GoogleTest unit tests
 bench/      benchmark scripts and results
-ui-wpf/     WPF desktop UI (P/Invoke into vpipe.dll)
 models/     ONNX models (not committed)
 scripts/    model export, fake RTSP cameras
 ```

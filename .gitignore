@@ -13,10 +13,6 @@ vcpkg_installed/
 *.user
 *.suo
 
-# WPF / .NET
-ui-wpf/**/bin/
-ui-wpf/**/obj/
-
 # Models and media (large binaries)
 models/*.onnx
 models/*.pt
